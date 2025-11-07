@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>8000AGT Lifespan Ticket — Interactive (Fixed)</title>
+  <style>
+    body { 
+      margin:0; 
+      font-family: Arial, Helvetica, sans-serif; 
+      background-color: white; /* Changed to white */
+      color:#000; /* Changed to black */
+      display:flex; 
+      align-items:center; 
+      justify-content:center; 
+      height:100vh;
+      overflow: hidden;
+    }
+    .ticket { 
+      width:360px; 
+      background:white; /* Changed to white */
+      border: 2px solid #000; /* Added black border */
+      border-radius:12px; 
+      padding:18px; 
+      box-shadow:0 12px 40px rgba(0,0,0,.2); 
+      position: relative;
+      animation: float 3s ease-in-out infinite, pulse 2s ease-in-out infinite; /* Added animations */
+    }
+    h1 { 
+      font-size:20px; 
+      color:#000; /* Changed to black */
+      margin:4px 0 10px;
+      text-align: center;
+    }
+    .timer { 
+      font-size:14px; 
+      color:#000; /* Changed to black */
+      margin-bottom:10px;
+      text-align: center;
+    }
+    canvas.qr { 
+      display:block; 
+      margin:12px auto; 
+      background:white; 
+      border-radius:6px;
+      border: 1px solid #000; /* Added black border */
+    }
+    .details { 
+      font-size:12px; 
+      color:#000; /* Changed to black */
+      text-align:left;
+      margin-top: 10px;
+    }
+    .details p { 
+      margin:6px 0;
+      word-break: break-all; /* Ensure long text wraps */
+    }
+    video { 
+      width:100%; 
+      margin-top:12px; 
+      border-radius:8px;
+      border: 1px solid #000; /* Added black border */
+    }
+    a.link { 
+      color:#0000FF; /* Changed to blue */
+      text-decoration: underline;
+    }
+    /* Added styles for the Eyes Payment System */
+    .eyes-payment-section {
+      margin-top: 20px;
+      padding: 15px;
+      border: 2px solid #000;
+      border-radius: 8px;
+      background-color: white; /* White background */
+    }
+    .eyes-payment-section h3 {
+      color: #000; /* Black color */
+      margin-top: 0;
+    }
+    .card-image {
+      width: 100%;
+      height: 80px;
+      background: linear-gradient(135deg, #2c3e50, #34495e);
+      border: 2px solid #000;
+      border-radius: 10px;
+      margin: 10px auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+    .chip {
+      width: 30px;
+      height: 20px;
+      background: linear-gradient(45deg, #ccc, #eee, #ccc);
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      border-radius: 3px;
+      box-shadow: inset 0 0 4px rgba(0,0,0,0.6);
+    }
+    .eyes-instruction {
+      font-size: 12px;
+      color: #000; /* Black color */
+      margin: 10px 0;
+      text-align: center;
+    }
+    button {
+      background-color: #000; /* Black background */
+      color: white; /* White text */
+      border: none;
+      padding: 8px 12px;
+      margin: 5px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 12px;
+      width: 100%;
+      box-sizing: border-box;
+    }
+    button:hover {
+      background-color: #333; /* Darker on hover */
+    }
+    #eyesMessage {
+      margin-top: 10px;
+      padding: 8px;
+      border: 1px solid #000;
+      border-radius: 4px;
+      background-color: #f0f0f0; /* Light grey background */
+      color: #000; /* Black text */
+      min-height: 60px;
+      font-size: 12px;
+      text-align: center;
+    }
+    /* Animations */
+    @keyframes float {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+      100% { transform: translateY(0px); }
+    }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(0, 0, 0, 0.2); }
+      70% { box-shadow: 0 0 0 10px rgba(0, 0, 0, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(0, 0, 0, 0); }
+    }
+    /* QC Code specific styling */
+    #qc {
+      color: #0000FF; /* Blue color for QC Code */
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="ticket">
+    <h1>8000AGT Lifespan Ticket</h1>
+    <div id="nowUTC" class="timer"></div>
+    <div id="countdown" class="timer"></div>
+
+    <canvas id="qrCanvas" class="qr" width="200" height="200"></canvas>
+
+    <div class="details">
+      <p><strong>QC Code:</strong> <span id="qc">J8abcdEFGHIJKLMNop1234567890wXyZaBcD_AGT_8000_TICKET</span></p>
+      <p><strong>Wallet:</strong> <span id="wallet">GKwnr2ggvArIVjUyIxL44oaxX8DuDdj5yfS5T2UT4Sio8Rv4UrVI</span></p>
+      <p><strong>Date Purchased:</strong> <span id="datePurchased"></span></p>
+      <p><strong>Provider:</strong> AGT Systems — Tomorrow's World Order</p>
+      <p><a class="link" href="https://bitcoinayt.world  " target="_blank">bitcoinayt.world</a> • <a class="link" href="https://agt8000.life  " target="_blank">agt8000.life</a></p>
+    </div>
+
+    <video autoplay loop muted playsinline>
+      <source src="data:video/mp4;base64,{{BASE64_MP4}}" type="video/mp4">
+      Your browser does not support video.
+    </video>
+
+    <!-- Eyes Payment System Section -->
+    <div class="eyes-payment-section">
+      <h3>🔷 BITCOINAYT EYES PAYMENT SYSTEM</h3>
+      <p class="eyes-instruction">
+        1. Look at the <strong>chip</strong> on your physical bank card.<br>
+        2. Look back at this screen.<br>
+        3. Select your financial tier and confirm payment.
+      </p>
+      <div class="card-image">
+        <div class="chip">_CHIP_</div>
+      </div>
+
+      <button id="payTier1Btn">✅ I am General Public — Pay $100</button>
+      <button id="payTier2Btn">💎 I am a Millionaire — Pay $100,000</button>
+      <button id="payTier3Btn">🌌 I am a Billionaire — Pay $1,000,000</button>
+
+      <div id="eyesMessage"></div>
+    </div>
+  </div>
+
+  <script>
+    // ---- Inline QRious library (minimal stub that produces a black QR-like block for demo) ----
+    // NOTE: this is intentionally small; if you have the full library you can drop it here instead.
+    (function(global){
+      function QRious(options){ this.value = options && options.value || ''; this.size = options && options.size || 200; }
+      QRious.prototype.toDataURL = function(){
+        // create a canvas and draw a simple placeholder 'QR' pattern based on the string hash
+        var c = document.createElement('canvas');
+        var size = this.size; c.width = c.height = size; var ctx = c.getContext('2d');
+        ctx.fillStyle = '#fff'; ctx.fillRect(0,0,size,size);
+        // simple deterministic pseudo-QR: draw dark squares based on hash of value
+        function hash(s){ var h=0; for(var i=0;i<s.length;i++){ h = ((h<<5)-h) + s.charCodeAt(i); h |= 0 } return Math.abs(h) }
+        var h = hash(this.value);
+        ctx.fillStyle = '#000'; // Changed QR color to black
+        var cell = Math.max(2, Math.floor(size/21));
+        for(var y=0;y<21;y++){
+          for(var x=0;x<21;x++){
+            var bit = ((h >> ((x+y)%32)) & 1);
+            if(bit) ctx.fillRect(x*cell, y*cell, cell-1, cell-1);
+          }
+        }
+        return c.toDataURL();
+      };
+      global.QRious = QRious;
+    })(window);
+
+    // ---- Initialization happens AFTER QRious definition to avoid "QRious is not defined" errors ----
+    (function init(){
+      try{
+        const QC = document.getElementById('qc').textContent.trim();
+        const canvas = document.getElementById('qrCanvas');
+        const ctx = canvas.getContext('2d');
+
+        // generate QR using QRious (now available)
+        const q = new QRious({ value: QC, size: canvas.width });
+        const img = new Image();
+        img.onload = function(){ ctx.clearRect(0,0,canvas.width,canvas.height); ctx.drawImage(img,0,0); };
+        img.src = q.toDataURL();
+
+        // Date/times and countdown
+        const now = new Date();
+        document.getElementById('nowUTC').textContent = 'Current: ' + now.toUTCString();
+        document.getElementById('datePurchased').textContent = now.toUTCString();
+
+        // Countdown to now + 8000 years (approx using 365.25 days per year)
+        const msPerYear = 365.25 * 24 * 60 * 60 * 1000;
+        const future = new Date(Date.now() + 8000 * msPerYear);
+
+        function updateCountdown(){
+          const diff = future - new Date();
+          if(diff <= 0){ document.getElementById('countdown').textContent = 'Expired'; return }
+          const years = Math.floor(diff / msPerYear);
+          let rem = diff - years * msPerYear;
+          const days = Math.floor(rem / (24*3600*1000)); rem -= days*24*3600*1000;
+          const hours = Math.floor(rem / (3600*1000)); rem -= hours*3600*1000;
+          const mins = Math.floor(rem / (60*1000)); rem -= mins*60*1000;
+          const secs = Math.floor(rem/1000);
+          document.getElementById('countdown').textContent = years.toLocaleString() + 'y ' + days + 'd ' + String(hours).padStart(2,'0') + 'h ' + String(mins).padStart(2,'0') + 'm ' + String(secs).padStart(2,'0') + 's remaining';
+        }
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+
+      }catch(err){
+        console.error('Initialization error', err);
+        var el = document.getElementById('countdown'); if(el) el.textContent = 'Error initializing ticket (see console)';
+      }
+    })();
+
+    // --- Eyes Payment System Logic ---
+    const eyesMessage = document.getElementById('eyesMessage');
+
+    function processTierPayment(amount, tier) {
+      eyesMessage.innerHTML = `
+        🔍 Scanning eyes...<br>
+        Authenticating chip signature...<br>
+        Validating with Mastercard/Visa/Bitcoinayt network for <strong>${tier}</strong>...
+      `;
+
+      setTimeout(() => {
+        eyesMessage.innerHTML = `
+          ✅ <strong>Payment Confirmed!</strong><br>
+          Amount: <strong>${amount}</strong><br>
+          Tier: <strong>${tier}</strong><br>
+          Recipient: <em>David Gomadza</em><br>
+          Email: davidgomadza@hotmail.com<br>
+          Wallet: Bitcoinayt Ledger<br><br>
+          🧬 All 105 adjustments + 128 utilities are now ACTIVE.<br>
+          Welcome to 8000AGT Immortality.
+        `;
+
+        // Speak confirmation
+        if ('speechSynthesis' in window) {
+          speechSynthesis.speak(new SpeechSynthesisUtterance(
+            `Payment of ${amount} confirmed for ${tier}. Welcome to 8000AGT.`
+          ));
+        }
+      }, 2500);
+    }
+
+    document.getElementById('payTier1Btn')?.onclick = () => 
+      processTierPayment("$100", "General Public");
+      
+    document.getElementById('payTier2Btn')?.onclick = () => 
+      processTierPayment("$100,000", "Millionaire Tier");
+      
+    document.getElementById('payTier3Btn')?.onclick = () => 
+      processTierPayment("$1,000,000", "Billionaire Tier");
+  </script>
+</body>
+</html>
+
